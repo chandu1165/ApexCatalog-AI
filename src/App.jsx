@@ -8,6 +8,7 @@ import PipelineConsole from './components/PipelineConsole';
 import InteractiveGraph from './components/InteractiveGraph';
 import SemanticRAG from './components/SemanticRAG';
 import ProductDetailModal from './components/ProductDetailModal';
+import BulkEnricher from './components/BulkEnricher';
 
 // Mock Data Imports
 import { mockProducts, mockSources, mockRelations } from './mockData';
@@ -286,6 +287,14 @@ export default function App() {
             <Compass size={18} />
             <span>Semantic GraphRAG</span>
           </button>
+          
+          <button 
+            className={`nav-link ${activeTab === 'bulk' ? 'active' : ''}`}
+            onClick={() => setActiveTab('bulk')}
+          >
+            <FileText size={18} />
+            <span>Bulk CSV Processor</span>
+          </button>
         </nav>
 
         {/* Info panel */}
@@ -324,12 +333,14 @@ export default function App() {
               {activeTab === 'pipeline' && 'Multimodal Ingestion Pipeline'}
               {activeTab === 'graph' && 'Knowledge Relationship Graph'}
               {activeTab === 'rag' && 'GraphRAG Intelligence Studio'}
+              {activeTab === 'bulk' && 'Bulk CSV Enrichment Console'}
             </h1>
             <p style={{ margin: '4px 0 0 0', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
               {activeTab === 'dashboard' && 'Inspect catalog completeness, resolve validation discrepancies, and review structured products.'}
               {activeTab === 'pipeline' && 'Run document layout-parsing and extract entities into Open Knowledge Format (OKF) schemas.'}
               {activeTab === 'graph' && 'Explore semantic relationships, compatibility paths, and citation nodes in the network.'}
               {activeTab === 'rag' && 'Query structured metadata and unstructured documents utilizing semantic vector search and graph-walking.'}
+              {activeTab === 'bulk' && 'Enrich complete raw product databases using automated LLM spec extraction.'}
             </p>
           </div>
 
@@ -370,6 +381,12 @@ export default function App() {
         {activeTab === 'rag' && (
           <SemanticRAG 
             products={products}
+            apiKey={apiKey}
+          />
+        )}
+
+        {activeTab === 'bulk' && (
+          <BulkEnricher 
             apiKey={apiKey}
           />
         )}

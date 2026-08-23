@@ -215,7 +215,7 @@ export default function PipelineConsole({ apiKey, setApiKey, onNewProductExtract
     // Stage 2: OCR / Document parsing
     setActiveStage('ocr');
     addLog(`[Stage 2/5] Initializing Gemini Multimodal Layout Parser...`, 'info');
-    addLog(`Sending content payloads to Gemini model (gemini-1.5-flash)...`, 'info');
+    addLog(`Sending content payloads to Gemini model (gemini-3.5-flash)...`, 'info');
     
     let geminiPrompt = `
       You are an expert industrial catalog engineer. You are extracting structured product specifications from a technical document or image.
@@ -276,7 +276,7 @@ export default function PipelineConsole({ apiKey, setApiKey, onNewProductExtract
       }
 
       addLog(`Sending API HTTP Post to Google Gemini API...`, 'info');
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash:generateContent?key=${apiKey}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
